@@ -3,28 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeLinkAI Dashboard</title>
+    <title>SafeLinkAI</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<div class="background"></div>
+
 <div class="container">
-    <h1>🔍 SafeLinkAI Scanner</h1>
+    <h1 class="logo">🛡️ SafeLinkAI</h1>
+    <p class="subtitle">AI-powered URL Security Scanner</p>
 
     <div class="input-group">
-        <input type="text" id="urlInput" placeholder="Enter URL (https://example.com)">
+        <input type="text" id="urlInput" placeholder="https://example.com">
         <button id="scanBtn">Scan</button>
     </div>
 
-    <div id="loading" class="hidden">🔄 Scanning...</div>
+    <div id="loading" class="hidden loading">
+        <div class="spinner"></div>
+        <p>Analyzing website...</p>
+    </div>
 
-    <div id="result" class="hidden">
+    <div id="result" class="hidden dashboard">
 
-        <!-- Risk Overview -->
-        <div class="card">
-            <h2>Risk Overview</h2>
-            <p>Status: <span id="status"></span></p>
-            <p>Risk Score: <span id="riskScore"></span></p>
+        <!-- Risk -->
+        <div class="card highlight">
+            <h2>Risk Analysis</h2>
+            <div class="risk-row">
+                <span id="status"></span>
+                <span id="riskScore"></span>
+            </div>
 
             <div class="progress-bar">
                 <div id="progressFill"></div>
@@ -32,23 +40,27 @@
         </div>
 
         <!-- Flags -->
-        <div class="card">
-            <h3>Heuristic Flags</h3>
-            <ul id="heuristicFlags"></ul>
-        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>⚠️ Heuristics</h3>
+                <ul id="heuristicFlags"></ul>
+            </div>
 
-        <div class="card">
-            <h3>Behaviour Flags</h3>
-            <ul id="behaviourFlags"></ul>
+            <div class="card">
+                <h3>🧠 Behaviour</h3>
+                <ul id="behaviourFlags"></ul>
+            </div>
         </div>
 
         <!-- Page Info -->
         <div class="card">
-            <h3>Page Info</h3>
-            <p><strong>Title:</strong> <span id="pageTitle"></span></p>
-            <p><strong>Forms:</strong> <span id="formsCount"></span></p>
-            <p><strong>Password Fields:</strong> <span id="passwordFields"></span></p>
-            <p><strong>Scripts:</strong> <span id="scriptsCount"></span></p>
+            <h3>📄 Page Info</h3>
+            <div class="info-grid">
+                <div><strong>Title:</strong> <span id="pageTitle"></span></div>
+                <div><strong>Forms:</strong> <span id="formsCount"></span></div>
+                <div><strong>Passwords:</strong> <span id="passwordFields"></span></div>
+                <div><strong>Scripts:</strong> <span id="scriptsCount"></span></div>
+            </div>
         </div>
 
     </div>
