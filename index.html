@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeLinkAI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔍 SafeLinkAI Scanner</h1>
+
+    <div class="input-group">
+        <input type="text" id="urlInput" placeholder="Enter URL (https://example.com)">
+        <button id="scanBtn">Scan</button>
+    </div>
+
+    <div id="loading" class="hidden">🔄 Scanning...</div>
+
+    <div id="result" class="hidden">
+
+        <!-- Risk Overview -->
+        <div class="card">
+            <h2>Risk Overview</h2>
+            <p>Status: <span id="status"></span></p>
+            <p>Risk Score: <span id="riskScore"></span></p>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Flags -->
+        <div class="card">
+            <h3>Heuristic Flags</h3>
+            <ul id="heuristicFlags"></ul>
+        </div>
+
+        <div class="card">
+            <h3>Behaviour Flags</h3>
+            <ul id="behaviourFlags"></ul>
+        </div>
+
+        <!-- Page Info -->
+        <div class="card">
+            <h3>Page Info</h3>
+            <p><strong>Title:</strong> <span id="pageTitle"></span></p>
+            <p><strong>Forms:</strong> <span id="formsCount"></span></p>
+            <p><strong>Password Fields:</strong> <span id="passwordFields"></span></p>
+            <p><strong>Scripts:</strong> <span id="scriptsCount"></span></p>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
