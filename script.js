@@ -9,38 +9,34 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         return;
     }
 
-    const resultDiv = document.getElementById("result");
+    const result = document.getElementById("result");
     const loading = document.getElementById("loading");
-    const button = document.getElementById("scanBtn");
+    const btn = document.getElementById("scanBtn");
 
-    resultDiv.classList.add("hidden");
+    result.classList.add("hidden");
     loading.classList.remove("hidden");
 
-    button.textContent = "Scanning...";
-    button.disabled = true;
+    btn.disabled = true;
+    btn.textContent = "Scanning...";
 
     try {
-        const response = await fetch(
-            `${API_BASE}/scan?url=${encodeURIComponent(url)}`
-        );
+        const res = await fetch(`${API_BASE}/scan?url=${encodeURIComponent(url)}`);
+        if (!res.ok) throw new Error("Server error");
 
-        if (!response.ok) throw new Error("Server error");
-
-        const data = await response.json();
+        const data = await res.json();
 
         const risk = data.risk_score ?? 0;
 
-        // Status & Risk
+        // Status
         const statusEl = document.getElementById("status");
         const riskEl = document.getElementById("riskScore");
+        const progress = document.getElementById("progressFill");
 
-        statusEl.textContent = data.status || "N/A";
-        riskEl.textContent = risk;
+        statusEl.textContent = data.status;
+        riskEl.textContent = risk + "%";
 
         // Color logic
         statusEl.className = "";
-        const progress = document.getElementById("progressFill");
-
         if (risk < 30) {
             statusEl.classList.add("safe");
             progress.style.background = "#22c55e";
@@ -52,43 +48,37 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
             progress.style.background = "#ef4444";
         }
 
-        // Progress bar animation
         progress.style.width = risk + "%";
 
-        // Heuristic flags
-        const heuristicList = document.getElementById("heuristicFlags");
-        heuristicList.innerHTML = "";
-        (data.heuristic_flags || []).forEach(flag => {
-            const li = document.createElement("li");
-            li.textContent = flag;
-            heuristicList.appendChild(li);
-        });
+        // Lists
+        const fillList = (id, arr) => {
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            (arr || []).forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                el.appendChild(li);
+            });
+        };
 
-        // Behaviour flags
-        const behaviourList = document.getElementById("behaviourFlags");
-        behaviourList.innerHTML = "";
-        (data.behaviour_flags || []).forEach(flag => {
-            const li = document.createElement("li");
-            li.textContent = flag;
-            behaviourList.appendChild(li);
-        });
+        fillList("heuristicFlags", data.heuristic_flags);
+        fillList("behaviourFlags", data.behaviour_flags);
 
         // Page info
-        const pageInfo = data.page_info || {};
+        const p = data.page_info || {};
+        document.getElementById("pageTitle").textContent = p.title || "N/A";
+        document.getElementById("formsCount").textContent = p.forms ?? 0;
+        document.getElementById("passwordFields").textContent = p.password_fields ?? 0;
+        document.getElementById("scriptsCount").textContent = p.scripts ?? 0;
 
-        document.getElementById("pageTitle").textContent = pageInfo.title || "N/A";
-        document.getElementById("formsCount").textContent = pageInfo.forms ?? 0;
-        document.getElementById("passwordFields").textContent = pageInfo.password_fields ?? 0;
-        document.getElementById("scriptsCount").textContent = pageInfo.scripts ?? 0;
+        result.classList.remove("hidden");
 
-        resultDiv.classList.remove("hidden");
-
-    } catch (error) {
-        console.error(error);
-        alert("Scan failed. Please try again.");
+    } catch (err) {
+        alert("Scan failed. Backend may be down.");
+        console.error(err);
     } finally {
         loading.classList.add("hidden");
-        button.textContent = "Scan";
-        button.disabled = false;
+        btn.disabled = false;
+        btn.textContent = "Scan";
     }
 });
